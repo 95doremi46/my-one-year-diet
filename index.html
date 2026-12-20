@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나의 다이어트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>나의 1년 다이어트</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#242820;--muted:#85897f;--line:#e8e8df;--green:#66866b;--green2:#e8f0e7;--orange:#d18b58;--orange2:#fbefe5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.12em;color:var(--green);font-weight:800}.date{font-size:13px;color:var(--muted)}
+h1{font-size:30px;line-height:1.25;margin:7px 0 5px;letter-spacing:-1.2px}.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #252a1808}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8f8f4;border-radius:15px;padding:14px 12px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:4px;letter-spacing:-.7px}.stat em{font-style:normal;color:var(--green);font-size:12px}
+.section-title{font-weight:800;font-size:17px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+.checkrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;cursor:pointer;transition:.15s;background:#fff;text-align:left;color:var(--ink);min-height:142px}
+.check .emoji{font-size:27px;display:block;margin-bottom:10px}.check b{display:block;font-size:16px}.check span:last-child{font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.check.active{border-color:var(--green);background:var(--green2)}.check.snack.active{border-color:var(--orange);background:var(--orange2)}
+.check:focus-visible,button:focus-visible{outline:3px solid #9bb99e;outline-offset:2px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.controls button,.action{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--ink);cursor:pointer;font-size:13px}
+.month{font-weight:800}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{border:1px solid var(--line);background:#fff;border-radius:11px;min-height:61px;padding:7px 4px;text-align:center;font-size:12px;cursor:pointer;color:var(--ink)}
+.day.muted{opacity:.32}.day.today{outline:2px solid var(--green);outline-offset:1px}.day.selected{background:var(--green2);border-color:var(--green)}.day .marks{display:flex;justify-content:center;gap:3px;margin-top:6px;font-size:10px}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--green)}.dot.orange{background:var(--orange)}
+.summary{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.summary b{color:var(--ink)}
+.note{font-size:12px;line-height:1.6;color:var(--muted)}.footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.action.primary{background:var(--green);border-color:var(--green);color:white}.toast{min-height:18px;color:var(--green);font-size:12px;margin-top:8px}
+@media(max-width:520px){main{padding:22px 13px 42px}h1{font-size:27px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:21px}.checkrow{gap:8px}.check{padding:14px 11px;min-height:136px}.day{min-height:53px;padding:6px 2px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div><div class="kicker">MY ONE YEAR PROJECT</div><h1>천천히, 꾸준히 🌿</h1><div class="sub">완벽하게 말고, 오늘 할 수 있는 만큼만.</div></div><div class="date" id="todayLabel"></div></div>
+ <section class="card">
+  <div class="stats">
+   <div class="stat"><small>시작 체중</small><strong>63<small style="display:inline"> kg</small></strong></div>
+   <div class="stat"><small>목표 체중</small><strong>56<small style="display:inline"> kg</small></strong></div>
+   <div class="stat"><small>목표 기간</small><strong>1<small style="display:inline">년</small></strong></div>
+  </div>
+  <p class="hint" style="margin:14px 2px 0">2026.12.20 – 2027.12.20 · 총 7kg 감량 목표</p>
+ </section>
+ <section class="card">
+  <h2 class="section-title">오늘의 체크인</h2><p class="hint" id="selectedLabel">오늘도 두 가지만 체크하면 끝!</p>
+  <div class="checkrow">
+   <button class="check" id="workout" aria-pressed="false"><span class="emoji">🏋️‍♀️</span><b>운동했어요</b><span>헬스장 운동 완료</span></button>
+   <button class="check snack" id="snack" aria-pressed="false"><span class="emoji">🍪</span><b>과자를 먹었어요</b><span>간식 먹은 날 체크</span></button>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+ </section>
+ <section class="card">
+  <div class="controls"><button id="prev">← 이전 달</button><div class="month" id="monthTitle"></div><button id="next">다음 달 →</button></div>
+  <div class="calendar" id="calendar"></div>
+  <div class="summary" style="margin-top:15px"><span>🏋️ 운동 <b id="workCount">0일</b></span><span>🍪 과자 <b id="snackCount">0일</b></span><span>🌱 무간식 <b id="cleanCount">0일</b></span></div>
+ </section>
+ <section class="card">
+  <h2 class="section-title">나의 작은 원칙</h2>
+  <p class="hint" style="margin-bottom:0;line-height:1.8">• 식단을 일일이 기록하지 않기<br>• 운동을 못 한 날도 자책하지 않기<br>• 간식을 먹었다고 다음 끼니 굶지 않기<br>• 체중보다 1년 동안의 꾸준함에 집중하기</p>
+ </section>
+ <div class="footer"><button class="action" id="export">기록 CSV로 저장</button><button class="action" id="backup">기록 백업하기</button><button class="action" id="restore">백업 불러오기</button><input type="file" id="file" accept="application/json" hidden></div>
+ <p class="note">기록은 이 브라우저의 기기에 저장돼요. 브라우저 데이터 삭제 또는 기기 변경 전에는 백업을 내려받아 보관해 주세요. CSV로 월별 기록을 확인할 수도 있어요.</p>
+</main>
+<script>
+const KEY='my_one_year_diet_v1';
+let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){records={}}
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let selected=iso(new Date()), view=new Date();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function getRec(day){return records[day]||{workout:false,snack:false}}
+function setFlag(flag){const r=getRec(selected);r[flag]=!r[flag];records[selected]=r;save();$('toast').textContent='오늘 기록을 저장했어요.'}
+function render(){
+ const d=new Date(selected+'T12:00:00');
+ $('todayLabel').textContent=iso(new Date());
+ $('selectedLabel').textContent=(selected===iso(new Date())?'오늘':`${d.getMonth()+1}월 ${d.getDate()}일`)+'의 기록을 체크해 주세요.';
+ const r=getRec(selected);
+ ['workout','snack'].forEach(id=>{const active=r[id];$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))});
+ $('monthTitle').textContent=`${view.getFullYear()}년 ${view.getMonth()+1}월`;
+ const cal=$('calendar');cal.innerHTML='';
+ ['일','월','화','수','목','금','토'].forEach(x=>{let e=document.createElement('div');e.className='dow';e.textContent=x;cal.append(e)});
+ const first=new Date(view.getFullYear(),view.getMonth(),1), start=new Date(first);start.setDate(1-first.getDay());
+ for(let i=0;i<42;i++){const day=new Date(start);day.setDate(start.getDate()+i);const key=iso(day),rec=getRec(key),b=document.createElement('button');b.className='day'+(day.getMonth()!==view.getMonth()?' muted':'')+(key===iso(new Date())?' today':'')+(key===selected?' selected':'');b.innerHTML=`${day.getDate()}<div class="marks">${rec.workout?'<i class="dot"></i>':''}${rec.snack?'<i class="dot orange"></i>':''}</div>`;b.setAttribute('aria-label',`${key}${rec.workout?', 운동':''}${rec.snack?', 과자':''}`);b.onclick=()=>{selected=key;$('toast').textContent='';render()};cal.append(b)}
+ const prefix=`${view.getFullYear()}-${pad(view.getMonth()+1)}-`, month=Object.keys(records).filter(k=>k.startsWith(prefix));
+ const wc=month.filter(k=>records[k].workout).length,sc=month.filter(k=>records[k].snack).length;
+ $('workCount').textContent=wc+'일';$('snackCount').textContent=sc+'일';$('cleanCount').textContent=(month.length-sc)+'일';
+}
+$('workout').onclick=()=>setFlag('workout');$('snack').onclick=()=>setFlag('snack');
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+$('export').onclick=()=>{let rows=[['날짜','운동 여부','과자 섭취 여부'],...Object.keys(records).sort().map(k=>[k,records[k].workout?'운동함':'운동 안 함',records[k].snack?'먹음':'안 먹음'])];let csv='\uFEFF'+rows.map(r=>r.join(',')).join('\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'다이어트_기록.csv')};
+$('backup').onclick=()=>download(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),'다이어트_기록_백업.json');
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||typeof obj!=='object'||Array.isArray(obj))throw 0;records=obj;localStorage.setItem(KEY,JSON.stringify(records));$('toast').textContent='백업 기록을 불러왔어요.';render()}catch(err){alert('올바른 백업 파일이 아니에요.')}e.target.value=''};
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
