@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="116" fill="#e8f0e7"/>
-<path d="M256 376c-15-80-2-155 77-229 44-41 91-49 124-48-3 42-13 91-56 132-37 36-85 51-145 49" fill="#66866b"/>
-<path d="M256 376c8-72 37-130 97-179" fill="none" stroke="#f6f4ef" stroke-width="13" stroke-linecap="round"/>
-<path d="M255 376c-8-75-42-125-101-153-39-18-77-15-108-6 12 38 34 79 76 103 37 21 80 24 133 8" fill="#8eaa8e"/>
-<path d="M255 376c-10-56-42-96-92-122" fill="none" stroke="#f6f4ef" stroke-width="13" stroke-linecap="round"/>
-<path d="M256 376v-96" stroke="#55765b" stroke-width="15" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ffe5eb"/><ellipse cx="180" cy="145" rx="58" ry="125" fill="#fff" stroke="#d9a7a9" stroke-width="10" transform="rotate(-13 180 145)"/><ellipse cx="332" cy="140" rx="58" ry="125" fill="#fff" stroke="#d9a7a9" stroke-width="10" transform="rotate(13 332 140)"/><ellipse cx="180" cy="145" rx="27" ry="78" fill="#f7bdc9"/><ellipse cx="332" cy="140" rx="27" ry="78" fill="#f7bdc9"/><circle cx="256" cy="300" r="158" fill="#fff" stroke="#d9a7a9" stroke-width="10"/><circle cx="205" cy="285" r="14" fill="#58434a"/><circle cx="307" cy="285" r="14" fill="#58434a"/><ellipse cx="256" cy="324" rx="17" ry="13" fill="#ee9aad"/><path d="M235 345q21 25 42 0" fill="none" stroke="#87616d" stroke-width="9" stroke-linecap="round"/><circle cx="155" cy="330" r="28" fill="#ffcbd5"/><circle cx="357" cy="330" r="28" fill="#ffcbd5"/></svg>
